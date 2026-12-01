@@ -166,6 +166,18 @@ a { color: inherit; }
 .block p { margin: 0 0 10px; font-size: 15.5px; }
 .block p:last-child { margin-bottom: 0; }
 
+/* ---------- LISTS + MATH NOTATION (used inside the overview / takeaway blocks) ---------- */
+.block ul { margin: 0; padding-left: 20px; }
+.block li { margin: 0 0 10px; font-size: 15.5px; }
+.block li:last-child { margin-bottom: 0; }
+.block li::marker { color: var(--lavender-deep); }
+.block.learned li::marker { color: var(--rose-deep); }
+var, .m { font-family: 'Cambria Math', 'STIX Two Math', 'Times New Roman', Georgia, serif; }
+var { font-style: italic; }          /* variable letters (x, y, a, b...) are italic */
+.m { white-space: nowrap; font-style: normal; }   /* numbers and symbols stay upright */
+.m sub { font-size: .72em; line-height: 0; }
+.m .up { font-style: normal; }       /* words used as subscripts, like fulfillment */
+
 /* ---------- RESOURCES BAR ---------- */
 .resources { display: flex; flex-wrap: wrap; gap: 12px; padding-top: 24px; border-top: 1px solid var(--line); }
 .resources .btn { font-size: 14.5px; }
@@ -307,22 +319,74 @@ footer { text-align: center; padding: 8px 0 56px; color: var(--ink-soft); font-s
     <!-- ============================================================ -->
 
 
-    <!-- ============================================================
-         ==================== COPY THIS BLOCK FOR PROJECT 2 ====================
+    <!-- ============================================================ -->
+    <!-- ==================== START OF PROJECT 2 ==================== -->
+    <!-- ============================================================ -->
+    <article class="project">
 
-         HOW TO ADD PROJECT 2:
+      <!-- EDIT: project number and title -->
+      <h3 class="project-title"><span class="num">02</span> Logistics Optimization (3PL vs. In-House)</h3>
+
+      <!-- EDIT: 1-sentence summary -->
+      <p class="hook">I built a binary linear optimization model in Excel Solver across 5 logistics activities over a 3-year horizon (<span class="m"><var>T</var> = 3</span>) within a $950K capital cap, finding an optimal hybrid configuration with a $3,622,667 annual equivalent cost ($940K capital used).</p>
+
+      <!-- EDIT: screenshots. Upload your images to GitHub with these exact names, or change the file names below. -->
+      <div class="gallery">
+        <img class="zoom" src="logistics-case.png" alt="Logistics Optimization case prompt: five activities, 3-year horizon, $950,000 capital cap, handoff costs and the fulfillment-warehousing rule">
+        <img class="zoom" src="logistics-excel.png" alt="Excel Solver model: decision variables, handoff constraints, annual costs of $3,622,667 and capital used of $940,000">
+      </div>
+
+      <!-- EDIT: Project Overview & Methodology -->
+      <div class="blocks">
+        <div class="block overview">
+          <h4>Project Overview &amp; Methodology</h4>
+          <ul>
+            <li>Built an Excel Solver binary integer program (<span class="m"><var>x</var><sub><var>i</var></sub> &isin; {0, 1}</span> for in-house activities; <span class="m"><var>y</var><sub><var>k</var></sub> &isin; {0, 1}</span> for paid inter-activity handoffs) over a 3-year horizon with a $950,000 capital ceiling.</li>
+            <li>Modeled four annual cost drivers: direct in-house operating costs (<span class="m">&sum;<sub><var>i</var></sub> <var>a</var><sub><var>i</var></sub><var>x</var><sub><var>i</var></sub></span>), 3PL payments (<span class="m">&sum;<sub><var>i</var></sub> <var>b</var><sub><var>i</var></sub>(1 &minus; <var>x</var><sub><var>i</var></sub>)</span>), handoff costs (<span class="m">&sum;<sub><var>k</var></sub> <var>g</var><sub><var>k</var></sub><var>y</var><sub><var>k</var></sub></span> whenever <span class="m"><var>y</var><sub><var>k</var></sub> + <var>x</var><sub><var>i</var></sub> &minus; 1 &ge; 0</span> and <span class="m"><var>y</var><sub><var>k</var></sub> + <var>x</var><sub><var>j</var></sub> &minus; 1 &ge; 0</span>), and amortized switching costs (<span class="m">&sum;<sub><var>i</var></sub> <var>s</var><sub><var>i</var></sub>(1 &minus; <var>x</var><sub><var>i</var></sub>) / 3</span>).</li>
+            <li>Enforced the structural dependency <span class="m"><var>x</var><sub><span class="up">fulfillment</span></sub> &minus; <var>x</var><sub><span class="up">warehousing</span></sub> &le; 0</span> and the capital limit <span class="m">&sum;<sub><var>i</var></sub> <var>K</var><sub><var>i</var></sub><var>x</var><sub><var>i</var></sub> &le; $950,000</span>.</li>
+          </ul>
+        </div>
+
+        <!-- EDIT: Key Takeaways & What I Learned -->
+        <div class="block learned">
+          <h4>Key Takeaways &amp; What I Learned</h4>
+          <ul>
+            <li><strong>Warehousing stays in-house despite a higher standalone bid:</strong> Warehousing costs $820,000 in-house vs. a $760,000 3PL bid ($60,000 higher), yet Solver keeps it in-house because outsourcing it would force Order Fulfillment out (due to <span class="m"><var>x</var><sub><var>F</var></sub> &minus; <var>x</var><sub><var>W</var></sub> &le; 0</span>), giving up $110,000/yr in fulfillment savings ($900K vs. $1,010K) and triggering $170,000/yr in Warehousing&ndash;Order Fulfillment handoff costs.</li>
+            <li><strong>Naive line-by-line comparisons break network logic:</strong> Looking only at <span class="m"><var>a</var><sub><var>i</var></sub></span> vs. <span class="m"><var>b</var><sub><var>i</var></sub></span> without handoffs or links would outsource Warehousing ($760K &lt; $820K) while keeping Order Fulfillment in-house ($900K &lt; $1,010K), violating the link constraint.</li>
+            <li><strong>Capital headroom:</strong> The optimal solution uses $940,000 of capital ($600K + $280K + $60K), sitting $10,000 below the $950,000 cap.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Resources bar: file names must match the files you upload to GitHub -->
+      <div class="resources">
+        <a class="btn btn-primary" href="logistics-case.pdf" target="_blank" rel="noopener">Read Case &amp; Answers (PDF)</a>
+        <a class="btn" href="logistics-model.xlsx" download>Download Full Excel Model (XLSX)</a>
+      </div>
+
+    </article>
+    <!-- ============================================================ -->
+    <!-- ==================== END OF PROJECT 2 ==================== -->
+    <!-- ============================================================ -->
+
+
+    <!-- ============================================================
+         ==================== COPY THIS BLOCK FOR PROJECT 3 ====================
+
+         HOW TO ADD PROJECT 3:
          1. Delete the "open comment" line at the very top of this block (the line that starts with a less-than sign, exclamation mark and two dashes, then the words COPY THIS BLOCK)
             AND delete the "close comment" line at the very bottom (two dashes followed by a greater-than sign). Easiest way: select this whole big note and just remove the first and last lines of the comment.
          2. Replace each [ALL CAPS TEXT] with your own words.
          3. Upload your new screenshots / files to GitHub and make the file names below match.
-         4. For Project 3, copy the whole finished block again, paste it below, and change 02 to 03.
+         4. For Project 4, copy the whole finished block again, paste it below, and change 03 to 04.
+         TIP: to make a bullet list inside a blue or pink box, use the list style from Project 2 (ul and li tags).
 
          <article class="project">
-           <h3 class="project-title"><span class="num">02</span> [NEW PROJECT TITLE]</h3>
+           <h3 class="project-title"><span class="num">03</span> [NEW PROJECT TITLE]</h3>
            <p class="hook">[1-SENTENCE SUMMARY]</p>
            <div class="gallery">
-             <img class="zoom" src="project2-screenshot1.png" alt="[Describe screenshot 1]">
-             <img class="zoom" src="project2-screenshot2.png" alt="[Describe screenshot 2]">
+             <img class="zoom" src="project3-screenshot1.png" alt="[Describe screenshot 1]">
+             <img class="zoom" src="project3-screenshot2.png" alt="[Describe screenshot 2]">
            </div>
            <div class="blocks">
              <div class="block overview">
@@ -335,13 +399,12 @@ footer { text-align: center; padding: 8px 0 56px; color: var(--ink-soft); font-s
              </div>
            </div>
            <div class="resources">
-             <a class="btn btn-primary" href="project2-dashboard.html" target="_blank" rel="noopener">Launch Interactive Dashboard</a>
-             <a class="btn" href="project2-summary.pdf" target="_blank" rel="noopener">Read Executive Summary &amp; Analysis (PDF)</a>
-             <a class="btn" href="project2-data.csv" download>Download Raw Dataset (CSV)</a>
+             <a class="btn btn-primary" href="project3-summary.pdf" target="_blank" rel="noopener">[BUTTON 1 TEXT]</a>
+             <a class="btn" href="project3-data.xlsx" download>[BUTTON 2 TEXT]</a>
            </div>
          </article>
 
-         ==================== END OF PROJECT 2 TEMPLATE ====================
+         ==================== END OF PROJECT 3 TEMPLATE ====================
          ============================================================ -->
 
   </div>
