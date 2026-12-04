@@ -97,7 +97,7 @@ a { color: inherit; }
 .section-title {
   font-family: var(--serif);
   font-size: clamp(30px, 5vw, 42px);
-  margin: 0 0 8px;
+  margin: 0 0 20px;
 }
 .section-sub { color: var(--ink-soft); margin: 0 0 32px; }
 .divider { height: 1px; background: var(--line); border: 0; margin: 0 0 48px; }
@@ -178,6 +178,83 @@ var { font-style: italic; }          /* variable letters (x, y, a, b...) are ita
 .m sub { font-size: .72em; line-height: 0; }
 .m .up { font-style: normal; }       /* words used as subscripts, like fulfillment */
 
+/* ---------- HERO PORTRAIT (circular headshot with ribbon-bow frame) ---------- */
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 48px; align-items: center; }
+.hero-text { min-width: 0; }
+.portrait { --size: clamp(230px, 28vw, 310px); position: relative; width: var(--size); margin: 28px 6px 0 0; }
+.portrait-photo {
+  width: var(--size); height: var(--size);
+  border-radius: 50%;
+  border: 9px solid #fff;                                  /* white mat */
+  box-shadow: 0 0 0 5px var(--rose),                       /* dusty pink ring */
+              0 0 0 14px rgba(212,155,167,.22),            /* soft pink halo */
+              0 22px 44px rgba(137,115,171,.28);
+  overflow: hidden; background: var(--rose-soft);
+}
+.portrait-photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 30%; }
+.bow {
+  position: absolute; left: 50%; top: 0;
+  width: 46%; height: auto;
+  transform: translate(-50%, -56%) rotate(-4deg);
+  filter: drop-shadow(0 4px 6px rgba(137,115,171,.30));
+  pointer-events: none;
+}
+
+/* ---------- INTERNSHIPS ---------- */
+.section.internships { padding-bottom: 56px; }
+.intern .pill { margin-bottom: 14px; }
+.intern .project-title { margin-bottom: 24px; }
+.carousel { position: relative; margin: 0 0 28px; }
+.carousel-track {
+  display: flex; gap: 14px;
+  overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth;
+  padding: 4px 2px 14px;
+  scrollbar-width: thin; scrollbar-color: var(--lavender) transparent;
+  -webkit-overflow-scrolling: touch;
+}
+.carousel-track:focus-visible { outline-offset: 4px; border-radius: 16px; }
+.slide {
+  flex: 0 0 calc((100% - 28px) / 3);
+  aspect-ratio: 4 / 5;
+  scroll-snap-align: start;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--lavender-soft);
+  box-shadow: 0 2px 10px rgba(45,35,46,.07);
+}
+.slide img { display: block; width: 100%; height: 100%; object-fit: cover; cursor: zoom-in; transition: transform .35s ease; }
+.slide:hover img { transform: scale(1.03); }
+.slide.logo { background: #fff; }
+.slide.logo img { object-fit: contain; padding: 22px; }
+.slide.logo.mk-pink { background: #F7C2D3; }                /* matches the pink in the Mary Kay logo image */
+.slide.logo.mk-pink img { padding: 0; }
+.car-btn {
+  position: absolute; top: calc(50% - 7px); transform: translateY(-50%); z-index: 2;
+  width: 44px; height: 44px; border-radius: 50%;
+  display: grid; place-items: center; padding: 0;
+  border: 1px solid var(--line); background: rgba(255,255,255,.96);
+  color: var(--lavender-deep); box-shadow: var(--shadow); cursor: pointer;
+  transition: background .2s ease, opacity .2s ease, transform .2s ease;
+}
+.car-btn svg { width: 20px; height: 20px; }
+.car-btn:hover { background: var(--lavender-soft); transform: translateY(-50%) scale(1.06); }
+.car-btn.prev { left: -14px; }
+.car-btn.next { right: -14px; }
+.car-btn[disabled] { opacity: 0; pointer-events: none; }
+.block.wide { margin: 0 0 28px; }
+.skills { padding-top: 24px; border-top: 1px solid var(--line); }
+.skills h4 { margin: 0 0 14px; font-size: 12.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--rose-deep); }
+.tags { display: flex; flex-wrap: wrap; gap: 10px; }
+.tag {
+  display: inline-block; padding: 8px 16px; border-radius: 999px;
+  font: 600 14px var(--sans);
+  background: var(--lavender-soft); color: #6F5A94; border: 1px solid #DDD3EC;
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.tag:nth-child(even) { background: var(--rose-soft); color: #8F4B60; border-color: #F0D3DA; }
+.tag:hover { transform: translateY(-2px); box-shadow: 0 6px 14px rgba(137,115,171,.18); }
+
 /* ---------- RESOURCES BAR ---------- */
 .resources { display: flex; flex-wrap: wrap; gap: 12px; padding-top: 24px; border-top: 1px solid var(--line); }
 .resources .btn { font-size: 14.5px; }
@@ -210,6 +287,13 @@ footer { text-align: center; padding: 8px 0 56px; color: var(--ink-soft); font-s
   .project { padding: 24px 20px; border-radius: 20px; }
   .num { width: 46px; height: 46px; font-size: 17px; border-radius: 13px; }
   .actions .btn, .resources .btn { width: 100%; justify-content: center; }
+  .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .portrait { --size: 210px; order: -1; justify-self: center; margin: 34px 0 6px; }
+  .slide { flex-basis: 78%; }
+  .car-btn { width: 40px; height: 40px; }
+  .car-btn.prev { left: -8px; }
+  .car-btn.next { right: -8px; }
+  .intern .project-title { font-size: 24px; }
 }
 </style>
 </head>
@@ -220,7 +304,9 @@ footer { text-align: center; padding: 8px 0 56px; color: var(--ink-soft); font-s
      ==================== EDIT HERO / ABOUT ME HERE ====================
      ============================================================ -->
 <header class="hero">
-  <div class="container">
+  <div class="container hero-grid">
+
+  <div class="hero-text">
 
     <!-- Tagline pill (the LinkedIn-style line) -->
     <span class="pill">Supply Chain • UT Dallas • M.S. &amp; B.S. 2027</span>
@@ -259,7 +345,165 @@ footer { text-align: center; padding: 8px 0 56px; color: var(--ink-soft); font-s
     <!-- ==================== END OF LINKS & RESUME BUTTON ==================== -->
 
   </div>
+  <!-- end of left column (name + about me + links) -->
+
+
+  <!-- ==================== EDIT HEADSHOT HERE ==================== -->
+  <!-- To swap your photo: upload the new picture to GitHub next to index.html and change the file name in src below. -->
+  <div class="portrait">
+    <div class="portrait-photo">
+      <img src="headshot.jpg" alt="Headshot of Shimona Rajaretnam">
+    </div>
+    <!-- Pink bow resting on the top of the frame (drawn in code, no image needed) -->
+    <svg class="bow" viewBox="0 0 160 118" aria-hidden="true">
+      <defs>
+        <linearGradient id="bowLight" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#F9D3DD"/><stop offset="1" stop-color="#E2A0B3"/>
+        </linearGradient>
+        <linearGradient id="bowDeep" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#E7AABB"/><stop offset="1" stop-color="#C97A92"/>
+        </linearGradient>
+      </defs>
+      <!-- tails -->
+      <path d="M72 62 L50 112 L66 103 L75 116 L86 66 Z" fill="url(#bowDeep)" stroke="#B96A84" stroke-width="1.6" stroke-linejoin="round"/>
+      <path d="M88 62 L110 112 L94 103 L85 116 L74 66 Z" fill="url(#bowDeep)" stroke="#B96A84" stroke-width="1.6" stroke-linejoin="round"/>
+      <!-- loops -->
+      <path d="M80 56 C56 14 4 8 6 50 C8 92 56 88 80 62 Z" fill="url(#bowLight)" stroke="#C97A92" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M80 56 C104 14 156 8 154 50 C152 92 104 88 80 62 Z" fill="url(#bowLight)" stroke="#C97A92" stroke-width="2" stroke-linejoin="round"/>
+      <!-- soft fold lines inside the loops -->
+      <path d="M68 55 C50 34 26 30 19 47" fill="none" stroke="#C97A92" stroke-width="2" stroke-linecap="round" opacity=".55"/>
+      <path d="M92 55 C110 34 134 30 141 47" fill="none" stroke="#C97A92" stroke-width="2" stroke-linecap="round" opacity=".55"/>
+      <!-- knot -->
+      <rect x="67" y="45" width="26" height="28" rx="11" fill="url(#bowDeep)" stroke="#B96A84" stroke-width="2"/>
+      <path d="M73 52 C76 49 84 49 87 52" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" opacity=".6"/>
+    </svg>
+  </div>
+  <!-- ==================== END OF HEADSHOT ==================== -->
+
+  </div>
 </header>
+
+
+<!-- ============================================================
+     ==================== INTERNSHIPS SECTION ====================
+     ============================================================ -->
+<section class="section internships" id="internships">
+  <div class="container">
+
+    <h2 class="section-title">Internships</h2>
+    <hr class="divider">
+
+
+    <!-- ============================================================ -->
+    <!-- ==================== INTERNSHIP 1: MARY KAY ==================== -->
+    <!-- ============================================================ -->
+    <article class="project intern">
+
+      <!-- EDIT: dates (pill) and the main header -->
+      <span class="pill">May 2026 &ndash; August 2026</span>
+      <h3 class="project-title">Mary Kay Cosmetics &mdash; Supply Chain Intern</h3>
+
+      <!-- EDIT: photos. The FIRST slide is the logo. Each photo is one line. Add or remove lines freely. -->
+      <div class="carousel" aria-label="Mary Kay photos">
+        <button class="car-btn prev" type="button" aria-label="Previous photos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <div class="carousel-track" tabindex="0">
+          <div class="slide logo mk-pink"><img class="zoom" src="images/mary-kay/logo.png" alt="Mary Kay logo" loading="lazy"></div>
+          <div class="slide"><img class="zoom" src="images/mary-kay/photo-01.jpg" alt="Welcome to MKU intern kit with my name card and badge" loading="lazy"></div>
+          <div class="slide"><img class="zoom" src="images/mary-kay/photo-02.jpg" alt="Mary Kay summer intern class in matching pink MKU t-shirts" loading="lazy"></div>
+          <div class="slide"><img class="zoom" src="images/mary-kay/photo-03.jpg" alt="With a Mary Kay ASRS truck at the distribution site" loading="lazy"></div>
+          <div class="slide"><img class="zoom" src="images/mary-kay/photo-04.jpg" alt="Wall of Mary Kay tube packaging samples" loading="lazy"></div>
+          <div class="slide"><img class="zoom" src="images/mary-kay/photo-05.jpg" alt="Summer Intern Final Showcase at Mary Kay" loading="lazy"></div>
+          <div class="slide"><img class="zoom" src="images/mary-kay/photo-06.jpg" alt="Mary Kay interns in front of a pink balloon backdrop" loading="lazy"></div>
+          <div class="slide"><img class="zoom" src="images/mary-kay/photo-07.jpg" alt="With my Mary Kay supply chain team" loading="lazy"></div>
+          <div class="slide"><img class="zoom" src="images/mary-kay/photo-08.jpg" alt="Mary Kay globe hanging in the warehouse" loading="lazy"></div>
+        </div>
+        <button class="car-btn next" type="button" aria-label="Next photos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+
+      <!-- EDIT: what I did (one li line per bullet) -->
+      <div class="block overview wide">
+        <h4>What I Did</h4>
+        <ul>
+            <li>Contribute to logistics and transformation efforts by supporting shipping and receiving operations within an ASRS warehouse.</li>
+            <li>Develop international inbound and outbound process maps to reflect integration of a new Transportation Management System.</li>
+            <li>Design dashboards using TMS data to enhance visibility through clear visualizations and support data-driven distribution decisions.</li>
+        </ul>
+      </div>
+
+      <!-- EDIT: skills and tools (one span line per pill) -->
+      <div class="skills">
+        <h4>Skills &amp; Tools</h4>
+        <div class="tags">
+          <span class="tag">Data Visualization (Tableau)</span>
+          <span class="tag">TMS Integration</span>
+          <span class="tag">Process Mapping</span>
+          <span class="tag">AS/RS Warehousing</span>
+          <span class="tag">Global Logistics</span>
+        </div>
+      </div>
+
+    </article>
+    <!-- ==================== END OF INTERNSHIP 1: MARY KAY ==================== -->
+
+
+    <!-- ============================================================ -->
+    <!-- ==================== INTERNSHIP 2: BLOUNT FINE FOODS ==================== -->
+    <!-- ============================================================ -->
+    <article class="project intern">
+
+      <!-- EDIT: dates (pill) and the main header -->
+      <span class="pill">November 2025 &ndash; May 2026</span>
+      <h3 class="project-title">Blount Fine Foods &mdash; Procurement Intern</h3>
+
+      <!-- EDIT: photos. The FIRST slide is the logo. Each photo is one line. Add or remove lines freely. -->
+      <div class="carousel" aria-label="Blount Fine Foods photos">
+        <button class="car-btn prev" type="button" aria-label="Previous photos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <div class="carousel-track" tabindex="0">
+          <div class="slide logo"><img class="zoom" src="images/blount/logo.png" alt="Blount Fine Foods logo" loading="lazy"></div>
+          <div class="slide"><img class="zoom" src="images/blount/photo-01.jpg" alt="Outside the Blount Fine Foods sign" loading="lazy"></div>
+          <div class="slide"><img class="zoom" src="images/blount/photo-02.jpg" alt="With my Blount Fine Foods team next to a soup banner" loading="lazy"></div>
+          <div class="slide"><img class="zoom" src="images/blount/photo-03.jpg" alt="Parts storage shelving at Blount Fine Foods" loading="lazy"></div>
+        </div>
+        <button class="car-btn next" type="button" aria-label="Next photos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+
+      <!-- EDIT: what I did (one li line per bullet) -->
+      <div class="block overview wide">
+        <h4>What I Did</h4>
+        <ul>
+            <li>Managed end-to-end purchasing for maintenance equipment by handling POs, sourcing, negotiating, and resolving vendor issues.</li>
+            <li>Coordinated with maintenance, operations, and warehousing to ensure timely ordering, delivery, and accurate ERP/MRP records.</li>
+            <li>Monitored inventory levels and reorder points, and tracked shipments to prevent downtime and efficiently expedite urgent orders.</li>
+        </ul>
+      </div>
+
+      <!-- EDIT: skills and tools (one span line per pill) -->
+      <div class="skills">
+        <h4>Skills &amp; Tools</h4>
+        <div class="tags">
+          <span class="tag">ERP / MRP Systems</span>
+          <span class="tag">PO Management</span>
+          <span class="tag">MRO Sourcing</span>
+          <span class="tag">Inventory Control</span>
+          <span class="tag">Vendor Management</span>
+          <span class="tag">Spend Analytics</span>
+        </div>
+      </div>
+
+    </article>
+    <!-- ==================== END OF INTERNSHIP 2: BLOUNT FINE FOODS ==================== -->
+
+
+    <!-- ============================================================
+         ==================== COPY THIS BLOCK FOR INTERNSHIP 3 ====================
+         To add another internship: copy the whole INTERNSHIP 2 block above (from its first banner
+         to its END banner), paste it right below, and change the dates, title, photo file names,
+         bullets and pills. Put the new photos in a new folder like images/company-name/ on GitHub.
+         ==================== END OF INTERNSHIP 3 NOTE ====================
+         ============================================================ -->
+
+  </div>
+</section>
 
 
 <!-- ============================================================
@@ -269,7 +513,6 @@ footer { text-align: center; padding: 8px 0 56px; color: var(--ink-soft); font-s
   <div class="container">
 
     <h2 class="section-title">Featured Projects</h2>
-    <p class="section-sub">Click any screenshot to see it up close.</p>
     <hr class="divider">
 
 
@@ -433,6 +676,26 @@ footer { text-align: center; padding: 8px 0 56px; color: var(--ink-soft); font-s
     if (e.target === box || e.target.id === 'lb-close') close();
   });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+})();
+
+/* Photo carousels (arrows + swipe). No need to edit this. */
+(function () {
+  document.querySelectorAll('.carousel').forEach(function (c) {
+    var track = c.querySelector('.carousel-track');
+    var prev = c.querySelector('.prev');
+    var next = c.querySelector('.next');
+    function step() { var s = track.querySelector('.slide'); return s ? s.getBoundingClientRect().width + 14 : 300; }
+    function perPage() { return Math.max(1, Math.floor(track.clientWidth / step())); }
+    function update() {
+      prev.disabled = track.scrollLeft <= 4;
+      next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 4;
+    }
+    prev.addEventListener('click', function () { track.scrollBy({ left: -step() * perPage(), behavior: 'smooth' }); });
+    next.addEventListener('click', function () { track.scrollBy({ left: step() * perPage(), behavior: 'smooth' }); });
+    track.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  });
 })();
 </script>
 
